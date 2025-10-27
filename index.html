@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ami 💌</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: linear-gradient(to bottom, #ffd9e8, #ffeaf3, #fff);
+    font-family: 'Press Start 2P', cursive;
+    color: #5a3c47;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Envelope */
+  .envelope {
+    position: relative;
+    width: 340px;
+    height: 220px;
+    background: #ffb6c1;
+    border: 4px solid #f28ca0;
+    border-radius: 6px;
+    box-shadow: 0 6px 0 #f28ca0, 0 10px 20px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    perspective: 1000px;
+    transition: transform 0.5s ease;
+  }
+
+  /* Flap */
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #ffa6ba;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+  }
+
+  .envelope.open .flap {
+    transform: rotateX(180deg);
+  }
+
+  /* Letter */
+  .letter {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 90%;
+    height: 85%;
+    background: #fff8fa;
+    border: 3px solid #f7a9b8;
+    border-radius: 4px;
+    box-shadow: inset 0 0 5px rgba(255, 182, 193, 0.4);
+    transform: translate(-50%, 100%);
+    transition: transform 0.8s ease;
+    padding: 18px 14px;
+    font-size: 9px;
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+    overflow-y: auto;
+    text-align: left;
+  }
+
+  .letter p {
+    margin-bottom: 18px;
+    text-align: justify;
+  }
+
+  .envelope.open .letter {
+    transform: translate(-50%, -8%);
+  }
+
+  /* Buttons */
+  .ami-btn, .letter button {
+    background-color: #ff89a3;
+    border: 3px solid #5a3c47;
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 12px 22px;
+    border-radius: 0;
+    box-shadow: 0 3px #5a3c47;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .ami-btn:hover, .letter button:hover {
+    background-color: #ff6f90;
+    transform: translateY(2px);
+    box-shadow: 0 1px #5a3c47;
+  }
+
+  .ami-btn {
+    margin-top: 25px;
+  }
+
+  .letter button {
+    display: block;
+    margin: 22px auto 10px auto;
+  }
+
+  /* Scrollbar */
+  .letter::-webkit-scrollbar {
+    width: 6px;
+  }
+  .letter::-webkit-scrollbar-thumb {
+    background: #ffb6c1;
+    border-radius: 3px;
+  }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .envelope {
+      width: 90%;
+      height: 200px;
+    }
+
+    .letter {
+      font-size: 8px;
+      padding: 16px 10px;
+      line-height: 1.8;
+    }
+
+    .ami-btn {
+      font-size: 9px;
+      padding: 10px 18px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="letter">
+    <p>There’s something deeply moving about watching someone you care for chase their dreams — not the grand, spotlight kind of pride, but a quiet one that hums softly in the background of your heart. That’s how I feel about her. I’ve seen how much heart she pours into everything she does, how she keeps showing up even when it’s hard, even when no one’s clapping. And I can’t help but be proud — not just of what she achieves, but of the courage it takes for her to keep trying.</p>
+
+    <p>The Ridleys once sang, “I’ve changed for the better and you’re the one to blame.” And I think about that a lot. She doesn’t even realize it, but she’s changed me too — in small, quiet ways that don’t always show. The way she carries herself, the way she finds meaning in ordinary moments — it reminds me to slow down, to breathe, to be gentler with myself. She’s not the kind of person who demands attention, but her presence always makes things a little lighter, a little warmer.</p>
+
+    <p>We’ve both had our rough days — those long nights where the world feels heavier than usual. But she faces them with this quiet strength, this soft resilience that doesn’t need to be loud to be powerful. And even when she doubts herself, she keeps moving forward. I think that’s the part that gets me the most — how she keeps choosing to try.</p>
+
+    <p>I don’t always know how to tell her how proud I am. Words never seem to hold enough weight for what I mean. So I show it in little ways — in listening, in remembering, in being there. Because sometimes pride isn’t loud or poetic. Sometimes it’s just a soft smile that says, “I see you, and I’m proud of you, even if you don’t see it yourself.”</p>
+
+    <p>What I love most about us is that we’re both still learning — her, to speak her truth with more confidence; me, to be a little calmer, a little kinder. We’re growing at our own pace, side by side, and that feels enough.</p>
+
+    <p>I don’t need the rest of the world to understand how special she is. It’s enough to be here — to witness her becoming, to celebrate her quiet victories, to share small moments that make ordinary days feel like something worth keeping.</p>
+
+    <p>Because if there’s one thing I’m sure of, it’s this: I’m proud of her, endlessly. And I’m grateful — to simply be here, to see her shine in her own way, in her own time, every single day.</p>
+
+    <button id="closeBtn">CLOSE 💌</button>
+  </div>
+</div>
+
+<button class="ami-btn" id="openBtn">AMI — 43 💌</button>
+
+<script>
+  const envelope = document.getElementById("envelope");
+  const openBtn = document.getElementById("openBtn");
+  const closeBtn = document.getElementById("closeBtn");
+
+  openBtn.addEventListener("click", () => {
+    envelope.classList.add("open");
+    openBtn.style.display = "none";
+  });
+
+  closeBtn.addEventListener("click", () => {
+    envelope.classList.remove("open");
+    openBtn.style.display = "inline-block";
+  });
+</script>
+
+</body>
+</html>
